@@ -1,0 +1,345 @@
+<!--index.html-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OvaryCare — PCOD Risk Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient blobs (fixed, behind everything) -->
+<div class="ambient">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+</div>
+
+<!-- ── NAV (always visible) ── -->
+<nav class="nav">
+    <div class="nav-brand">
+        <span class="brand-icon">◎</span>
+        <span class="brand-name">OvaryCare</span>
+    </div>
+    <div class="nav-links">
+        <button class="nav-btn active" data-page="hero">Home</button>
+        <button class="nav-btn" data-page="about">About</button>
+        <button class="nav-btn nav-cta" data-page="tool">Check Risk</button>
+        <div class="auth-links" id="authLinks">
+            <button class="nav-btn" id="signinBtn" type="button">Sign In</button>
+            <button class="nav-btn nav-auth-signup" id="signupBtn" type="button">Sign Up</button>
+        </div>
+        <div class="auth-user hidden" id="authUser">
+            <span class="auth-user-name" id="authUserName">Welcome</span>
+            <button class="nav-btn" id="logoutBtn" type="button">Logout</button>
+        </div>
+    </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+    PAGE 1 — HERO
+══════════════════════════════════════ -->
+<div class="page active" id="page-hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Early PCOD<br>Risk <em>Detection</em></h1>
+        <p class="hero-sub">A machine learning system using 11 clinical parameters to predict Polycystic Ovarian Disease risk — fast, private, and research-backed.</p>
+        <div class="hero-cta-row">
+            <button class="btn-primary" data-page="tool">Start Assessment →</button>
+            <button class="btn-ghost" data-page="about">How it works</button>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><span class="stat-val">11</span><span class="stat-lbl">Parameters</span></div>
+            <div class="stat-sep"></div>
+            <div class="stat"><span class="stat-val">~2s</span><span class="stat-lbl">Result Time</span></div>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hv-ring hv-r1"></div>
+        <div class="hv-ring hv-r2"></div>
+        <div class="hv-ring hv-r3"></div>
+        <div class="hv-orb">
+            <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 5"/>
+                <circle cx="32" cy="32" r="14" fill="currentColor" opacity="0.12"/>
+                <circle cx="32" cy="32" r="6" fill="currentColor"/>
+                <circle cx="32" cy="8"  r="3.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="52" cy="20" r="3.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="52" cy="44" r="3.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="32" cy="56" r="3.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="12" cy="44" r="3.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="12" cy="20" r="3.5" fill="currentColor" opacity="0.6"/>
+            </svg>
+        </div>
+    </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+    PAGE 2 — ABOUT
+══════════════════════════════════════ -->
+<div class="page" id="page-about">
+    <div class="about-inner">
+        <div class="section-tag">The Project</div>
+        <h2 class="section-heading">What is PCOD & How This Works</h2>
+        <p class="section-body">Polycystic Ovarian Disease affects 1 in 5 women globally, yet many go undiagnosed for years. This tool uses a <strong>Random Forest Classifier</strong> trained on clinical datasets to flag early-stage risk using lifestyle and physical parameters — no blood tests required for initial screening.</p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feat-num">01</div>
+                <div class="feat-icon">⚕️</div>
+                <h3>Clinical Basis</h3>
+                <p>Based on real PCOS clinical datasets with 11 validated feature variables including BMI, cycle regularity, and hormonal symptoms.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-num">02</div>
+                <div class="feat-icon">🔒</div>
+                <h3>Private by Design</h3>
+                <p>All processing happens via your local Flask backend. No data is stored or sent to third-party servers.</p>
+            </div>
+        </div>
+
+        <button class="btn-primary mt-lg" data-page="tool">Start Assessment →</button>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════
+    PAGE 3 — TOOL
+══════════════════════════════════════ -->
+<div class="page" id="page-tool">
+    <div class="tool-inner">
+
+        <!-- FORM PANEL -->
+        <div class="form-panel">
+            <div class="form-panel-header">
+                <div class="section-tag">Risk Assessment</div>
+                <h2 class="panel-title">Health Parameters</h2>
+            </div>
+
+            <form id="form" autocomplete="off">
+
+                <!-- Step 01 -->
+                <div class="form-block">
+                    <div class="fb-header">
+                        <span class="fb-num">01</span>
+                        <span class="fb-title">Physical Metrics</span>
+                    </div>
+                    <div class="field-row three-col">
+                        <div class="field">
+                            <label for="age">Age <em>(yrs)</em></label>
+                            <input id="age" type="number" min="10" max="60" placeholder="24" required>
+                        </div>
+                        <div class="field">
+                            <label for="weight">Weight <em>(kg)</em></label>
+                            <input id="weight" type="number" step="0.1" min="30" max="200" placeholder="62" required>
+                        </div>
+                        <div class="field">
+                            <label for="height">Height <em>(cm)</em></label>
+                            <input id="height" type="number" min="100" max="220" placeholder="160" required>
+                        </div>
+                    </div>
+                    <div class="bmi-live">
+                        <div class="bmi-left">
+                            <span class="bmi-tag">BMI</span>
+                            <span class="bmi-number" id="bmiNumber">—</span>
+                            <span class="bmi-category" id="bmiCategory"></span>
+                        </div>
+                        <div class="bmi-bar-area">
+                            <div class="bmi-scale">
+                                <div class="bmi-zone z-under"></div>
+                                <div class="bmi-zone z-normal"></div>
+                                <div class="bmi-zone z-over"></div>
+                                <div class="bmi-zone z-obese"></div>
+                                <div class="bmi-needle" id="bmiNeedle"></div>
+                            </div>
+                            <div class="bmi-scale-labels">
+                                <span>16</span><span>18.5</span><span>25</span><span>30</span><span>40</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 02 -->
+                <div class="form-block">
+                    <div class="fb-header">
+                        <span class="fb-num">02</span>
+                        <span class="fb-title">Menstrual Health</span>
+                    </div>
+                    <div class="field-row two-col">
+                        <div class="field">
+                            <label for="cycle">Cycle Type</label>
+                            <select id="cycle">
+                                <option value="0">Regular</option>
+                                <option value="1">Irregular</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="cycle_length">Cycle Length <em>(days)</em></label>
+                            <input id="cycle_length" type="number" min="20" max="60" placeholder="28" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 03 -->
+                <div class="form-block">
+                    <div class="fb-header">
+                        <span class="fb-num">03</span>
+                        <span class="fb-title">Symptoms & Lifestyle</span>
+                    </div>
+                    <div class="toggle-grid">
+                        <label class="tog-card" for="hair">
+                            <div class="tog-top">
+                                <span class="tog-emoji">🧔‍♀️</span>
+                                <div class="tog-switch">
+                                    <input type="checkbox" id="hair" class="tog-cb">
+                                    <span class="tog-slider"></span>
+                                </div>
+                            </div>
+                            <div class="tog-name">Excess Body Hair</div>
+                            <div class="tog-val" id="hair-val">No</div>
+                        </label>
+                        <label class="tog-card" for="skin">
+                            <div class="tog-top">
+                                <span class="tog-emoji">🌑</span>
+                                <div class="tog-switch">
+                                    <input type="checkbox" id="skin" class="tog-cb">
+                                    <span class="tog-slider"></span>
+                                </div>
+                            </div>
+                            <div class="tog-name">Skin Darkening</div>
+                            <div class="tog-val" id="skin-val">No</div>
+                        </label>
+                        <label class="tog-card" for="pimples">
+                            <div class="tog-top">
+                                <span class="tog-emoji">🔴</span>
+                                <div class="tog-switch">
+                                    <input type="checkbox" id="pimples" class="tog-cb">
+                                    <span class="tog-slider"></span>
+                                </div>
+                            </div>
+                            <div class="tog-name">Pimples / Acne</div>
+                            <div class="tog-val" id="pimples-val">No</div>
+                        </label>
+                        <label class="tog-card" for="fastfood">
+                            <div class="tog-top">
+                                <span class="tog-emoji">🍔</span>
+                                <div class="tog-switch">
+                                    <input type="checkbox" id="fastfood" class="tog-cb">
+                                    <span class="tog-slider"></span>
+                                </div>
+                            </div>
+                            <div class="tog-name">Frequent Fast Food</div>
+                            <div class="tog-val" id="fastfood-val">No</div>
+                        </label>
+                        <label class="tog-card" for="exercise">
+                            <div class="tog-top">
+                                <span class="tog-emoji">🏃‍♀️</span>
+                                <div class="tog-switch">
+                                    <input type="checkbox" id="exercise" class="tog-cb">
+                                    <span class="tog-slider"></span>
+                                </div>
+                            </div>
+                            <div class="tog-name">Regular Exercise</div>
+                            <div class="tog-val" id="exercise-val">No</div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span>Analyze My Risk</span>
+                    <span class="submit-arrow">→</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- RESULT PANEL -->
+        <div class="result-panel" id="resultPanel">
+
+            <div class="rp-idle" id="rpIdle">
+                <div class="rp-idle-graphic">
+                    <div class="rp-ring rp-r1"></div>
+                    <div class="rp-ring rp-r2"></div>
+                    <span class="rp-idle-icon">◎</span>
+                </div>
+                <p>Complete the form to see your<br>personalized risk assessment.</p>
+            </div>
+
+            <div class="rp-loading hidden" id="rpLoading">
+                <div class="spin-rings">
+                    <div class="sr sr1"></div>
+                    <div class="sr sr2"></div>
+                    <div class="sr sr3"></div>
+                </div>
+                <p>Analyzing clinical parameters…</p>
+            </div>
+
+            <div class="rp-result hidden" id="rpResult">
+                <div class="result-verdict-wrap">
+                    <div class="verdict-icon" id="verdictIcon"></div>
+                    <div class="verdict-text" id="verdictText"></div>
+                    <div class="verdict-sub"  id="verdictSub"></div>
+                </div>
+                <div class="donut-container">
+                    <canvas id="chart" width="180" height="180"></canvas>
+                </div>
+                <div class="detail-table">
+                    <div class="dt-row">
+                        <span class="dt-label">Risk Score</span>
+                        <span class="dt-value" id="dtRisk">—</span>
+                    </div>
+                    <div class="dt-row">
+                        <span class="dt-label">Prediction</span>
+                        <span class="dt-value" id="dtPred">—</span>
+                    </div>
+                    <div class="dt-row">
+                        <span class="dt-label">Your BMI</span>
+                        <span class="dt-value" id="dtBmi">—</span>
+                    </div>
+                </div>
+                <button class="reset-btn download-btn" id="downloadBtn" type="button">Download Result</button>
+                <div class="disclaimer">
+                    ⚠️ For informational purposes only. Consult a gynecologist for clinical diagnosis.
+                </div>
+                <button class="reset-btn" id="resetBtn">← New Assessment</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="auth-modal hidden" id="authModal">
+    <div class="auth-dialog">
+        <button class="auth-close" id="authClose" type="button" aria-label="Close dialog">x</button>
+        <div class="auth-tabs">
+            <button class="auth-tab active" type="button" data-auth-mode="signin">Sign In</button>
+            <button class="auth-tab" type="button" data-auth-mode="signup">Sign Up</button>
+        </div>
+        <h3 class="auth-title" id="authTitle">Welcome back</h3>
+        <p class="auth-sub" id="authSubtitle">Sign in to continue using your local PCOD workspace.</p>
+
+        <form id="authForm" class="auth-form" autocomplete="off">
+            <div class="field auth-name-field hidden" id="authNameField">
+                <label for="authName">Full Name</label>
+                <input id="authName" type="text" placeholder="Your name">
+            </div>
+            <div class="field">
+                <label for="authEmail">Email</label>
+                <input id="authEmail" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+                <label for="authPassword">Password</label>
+                <input id="authPassword" type="password" placeholder="Password" required>
+            </div>
+            <p class="auth-feedback hidden" id="authFeedback"></p>
+            <button class="submit-btn auth-submit" id="authSubmitBtn" type="submit">Sign In</button>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
